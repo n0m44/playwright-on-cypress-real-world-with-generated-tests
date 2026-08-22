@@ -16,8 +16,19 @@ class BaseComponentAI {
    * Возвращает Playwright-локатор для элемента.
    * @returns Локатор элемента с атрибутом `[data-ai="..."]`.
    */
-  public locator(): Locator {
+  protected locator(): Locator {
     return this.page.locator(`[data-ai="${this.dataCodeAI}"]`);
+  }
+
+  /**
+   * Заполняет элемент текстом (аналог `fill` в Playwright).
+   *
+   * @param text - Текст для ввода.
+   * @returns Текущий экземпляр для цепочки вызовов.
+   */
+  public async fill(text: string): Promise<this> {
+    await this.locator().fill(text);
+    return this;
   }
 
   /**

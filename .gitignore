@@ -8,5 +8,6 @@ node_modules/
 /playwright/.auth/
 
 /.vscode
-deleteme.md
 package-lock.json
+/marks
+ui-knowledge-parsed.txt
