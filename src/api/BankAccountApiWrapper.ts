@@ -1,9 +1,24 @@
 import BaseApiWrapper from './BaseApiWrapper';
 import { CreateBankAccountResponse } from './types';
 
+/**
+ * Класс-обёртка для работы с API банковских счетов.
+ * Наследует базовый функционал из BaseApiWrapper.
+ */
 class BankAccountApiWrapper extends BaseApiWrapper {
+  /** Путь к GraphQL-эндпоинту */
   private readonly apiPath = '/graphql';
 
+  /**
+   * Создаёт банковский счёт через GraphQL-мутацию.
+   *
+   * @param params - параметры создаваемого счёта:
+   *   - accountNumber: номер счёта
+   *   - bankName: название банка
+   *   - routingNumber: маршрутный номер
+   *   - userId: идентификатор пользователя (не используется в мутации, но передаётся)
+   * @returns Promise с типизированным ответом CreateBankAccountResponse
+   */
   public async createBankAccount(params: {
     accountNumber: string;
     bankName: string;
@@ -21,6 +36,7 @@ class BankAccountApiWrapper extends BaseApiWrapper {
       },
     });
 
+    // Возвращаем распарсенный JSON-ответ
     return response.json();
   }
 }
