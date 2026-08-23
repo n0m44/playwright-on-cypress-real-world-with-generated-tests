@@ -1,57 +1,53 @@
 import { Page } from '@playwright/test';
 import { BasePage } from '../base';
-import TextField from '../mui/material/TextField';
-import Button from '../mui/material/Button';
+import { TextField, Button } from '../mui/material';
 
 /**
  * Страница аутентификации
  */
 class SignInPage extends BasePage {
-  private username = new TextField(this.page, 'signInUsername');
-
-  private password = new TextField(this.page, 'signInPassword');
-
-  private signInButton = new Button(this.page, 'signInButton');
+  private readonly usernameField: TextField = new TextField(this.page, 'signInUsername');
+  private readonly passwordField: TextField = new TextField(this.page, 'signInPassword');
+  private readonly signInButton: Button = new Button(this.page, 'signInButton');
 
   constructor(page: Page) {
     super('/signin', page);
   }
 
-  /**
-   * Заполняет поле Username.
-   * @param value - значение для ввода.
-   */
-  public async fillUsername(value: string) {
-    await this.username.fill(value);
+  /** Заполнить поле Username */
+  async fillUsername(value: string): Promise<this> {
+    await this.usernameField.fill(value);
+    return this;
   }
 
-  /**
-   * Заполняет поле Password.
-   * @param value - значение для ввода.
-   */
-  public async fillPassword(value: string) {
-    await this.password.fill(value);
+  /** Заполнить поле Password */
+  async fillPassword(value: string): Promise<this> {
+    await this.passwordField.fill(value);
+    return this;
   }
 
-  /**
-   * Кликает по кнопке SIGN IN.
-   */
-  public async clickSignIn() {
+  /** Нажать кнопку SIGN IN */
+  async clickSignIn(): Promise<this> {
     await this.signInButton.click();
+    return this;
+  }
+
+  /** Проверить видимость кнопки SIGN IN */
+  async shouldSignInButtonBeVisible(): Promise<this> {
+    await this.signInButton.shouldBeVisible();
+    return this;
   }
 
   /**
-   * Заполняет форму аутентификации, используя переданные значения.
-   * Пропускает поля, для которых значение не указано.
-   * @param params - объект с необязательными полями формы.
+   * Заполнить форму аутентификации (поля в визуальном порядке сверху вниз).
+   *
+   * @param username - Логин пользователя.
+   * @param password - Пароль.
    */
-  public async fillForm(params: { username?: string; password?: string }): Promise<void> {
-    if (params.username) {
-      await this.fillUsername(params.username);
-    }
-    if (params.password) {
-      await this.fillPassword(params.password);
-    }
+  async fillSignInForm(username: string, password: string): Promise<this> {
+    await this.fillUsername(username);
+    await this.fillPassword(password);
+    return this;
   }
 }
 

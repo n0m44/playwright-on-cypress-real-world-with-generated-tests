@@ -1,5 +1,5 @@
 import BaseApiWrapper from './BaseApiWrapper';
-import { RegisterUserParams, User } from './types';
+import { LoginResponse, RegisterUserParams, User } from './types';
 
 /**
  * Класс-обёртка для работы с API пользователей.
@@ -8,6 +8,9 @@ import { RegisterUserParams, User } from './types';
 class UsersApiWrapper extends BaseApiWrapper {
   /** Базовый путь для эндпоинтов пользователей */
   private readonly apiPath = '/users';
+
+  /** Путь к эндпоинту аутентификации */
+  private readonly loginPath = '/login';
 
   /**
    * Регистрирует нового пользователя.
@@ -20,6 +23,24 @@ class UsersApiWrapper extends BaseApiWrapper {
       data: {
         ...params,
         confirmPassword: params.password,
+      },
+    });
+
+    return await response.json();
+  }
+
+  /**
+   * Аутентифицирует пользователя и аутентифицирует текущий API-контекст
+   * (сохраняет cookie сессии для последующих запросов, например GraphQL-мутаций).
+   *
+   * @param params - параметры аутентификации (RegisterUserParams).
+   * @returns Promise с типизированным ответом LoginResponse.
+   */
+  public async login(params: RegisterUserParams): Promise<LoginResponse> {
+    const response = await this.request.post(this.loginPath, {
+      data: {
+        username: params.username,
+        password: params.password,
       },
     });
 
