@@ -9,11 +9,9 @@ class TextField extends BaseComponentAI {
    * Заполняет текстовое поле через вложенный элемент `<input>`.
    *
    * @param text - Текст для ввода.
-   * @returns Текущий экземпляр для цепочки вызовов.
    */
   public override async fill(text: string) {
     await this.locator().locator('input').fill(text);
-    return this;
   }
 }
 

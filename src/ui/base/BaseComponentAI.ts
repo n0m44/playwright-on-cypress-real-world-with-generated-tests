@@ -21,33 +21,34 @@ class BaseComponentAI {
   }
 
   /**
+   * Кликнуть на элемент
+   */
+  public async click() {
+    await this.locator().click();
+  }
+
+  /**
    * Заполняет элемент текстом (аналог `fill` в Playwright).
    *
    * @param text - Текст для ввода.
-   * @returns Текущий экземпляр для цепочки вызовов.
    */
-  public async fill(text: string): Promise<this> {
+  public async fill(text: string) {
     await this.locator().fill(text);
-    return this;
   }
 
   /**
    * Ожидает появления элемента в DOM (состояние `'attached'`).
-   * @returns Текущий экземпляр для цепочки вызовов.
    */
-  public async wait(): Promise<this> {
+  public async wait() {
     const locator = this.locator();
     await locator.waitFor();
-    return this;
   }
 
   /**
    * Проверяет, что элемент видим (состояние `'visible'`).
-   * @returns Текущий экземпляр для цепочки вызовов.
    */
-  public async shouldBeVisible(): Promise<this> {
+  public async shouldBeVisible() {
     await this.locator().waitFor();
-    return this;
   }
 
   /**
@@ -58,8 +59,7 @@ class BaseComponentAI {
    * @param options.should - Если `true`, проверяется, что элемент содержит текст;
    *   если `false` (или не указано) – что элемент **не** содержит текст.
    * @param options.exact - Если `true` и `should` равен `true`, используется точное совпадение текста (`toHaveText`);
-   *   иначе – частичное совпадение (`toContainText`). Не учитывается, когда `should` ложен.
-   * @returns Текущий экземпляр для цепочки вызовов.
+   *   иначе – частичное совпадение (`toContainText`). Не учитывается, когда `should` ложен
    */
   public async shouldContainText(text: string, options?: ShouldContainTextOptions) {
     if (options?.should) {
@@ -68,8 +68,6 @@ class BaseComponentAI {
     } else {
       await expect(this.locator()).not.toContainText(text);
     }
-
-    return this;
   }
 }
 

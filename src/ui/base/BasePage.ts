@@ -6,9 +6,17 @@ import { Page } from '@playwright/test';
  */
 class BasePage {
   /**
+   * @param path - Путь к странице
    * @param page - Объект страницы Playwright.
    */
-  constructor(private readonly page: Page) {}
+  constructor(protected readonly path: string, protected readonly page: Page) {}
+
+  /**
+   * Открыть страницу по ей пути, переданному в конструктор
+   */
+  public open() {
+    this.page.goto(this.path);
+  }
 }
 
 export default BasePage;
