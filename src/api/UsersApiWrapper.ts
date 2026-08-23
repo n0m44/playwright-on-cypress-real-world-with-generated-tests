@@ -16,7 +16,7 @@ class UsersApiWrapper extends BaseApiWrapper {
    * @returns Promise с типизированным объектом User.
    */
   public async registration(params: RegisterUserParams): Promise<User> {
-    const response = await this.page.request.post(this.apiPath, {
+    const response = await this.request.post(this.apiPath, {
       data: {
         ...params,
         confirmPassword: params.password,

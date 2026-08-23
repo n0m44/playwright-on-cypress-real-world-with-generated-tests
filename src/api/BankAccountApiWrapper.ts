@@ -25,7 +25,7 @@ class BankAccountApiWrapper extends BaseApiWrapper {
     routingNumber: string;
     userId: string;
   }): Promise<CreateBankAccountResponse> {
-    const response = await this.page.request.post(this.apiPath, {
+    const response = await this.request.post(this.apiPath, {
       data: {
         operationName: 'CreateBankAccount',
         query:

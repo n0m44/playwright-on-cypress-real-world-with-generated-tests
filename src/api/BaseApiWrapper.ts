@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { APIRequestContext } from '@playwright/test';
 
 /**
  * Базовый класс-обёртка для работы с API.
@@ -7,9 +7,9 @@ import { Page } from '@playwright/test';
  */
 class BaseApiWrapper {
   /**
-   * @param page - экземпляр Page из Playwright, через который выполняются запросы.
+   * @param request - изменённый экземпляр Request из Playwright, через который выполняются запросы.
    */
-  constructor(protected readonly page: Page) {}
+  constructor(protected readonly request: APIRequestContext) {}
 }
 
 export default BaseApiWrapper;
