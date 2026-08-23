@@ -28,3 +28,7 @@ export type CreateBankAccountResponse = {
     createBankAccount: BankAccount;
   };
 };
+
+export type LoginResponse = {
+  user: User;
+};

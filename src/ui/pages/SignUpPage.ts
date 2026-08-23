@@ -1,102 +1,86 @@
 import { Page } from '@playwright/test';
 import { BasePage } from '../base';
-import TextField from '../mui/material/TextField';
-import Button from '../mui/material/Button';
+import { TextField, Button } from '../mui/material';
 
 /**
  * Страница регистрации
  */
 class SignUpPage extends BasePage {
-  private firstName = new TextField(this.page, 'signupFirstNameInput');
-
-  private lastName = new TextField(this.page, 'signupLastNameInput');
-
-  private username = new TextField(this.page, 'usernameInput');
-
-  private password = new TextField(this.page, 'passwordInput');
-
-  private confirmPassword = new TextField(this.page, 'confirmPasswordInput');
-
-  private signUpButton = new Button(this.page, 'signUpButton');
+  private readonly firstNameField: TextField = new TextField(this.page, 'signupFirstName');
+  private readonly lastNameField: TextField = new TextField(this.page, 'signupLastName');
+  private readonly usernameField: TextField = new TextField(this.page, 'signupUsername');
+  private readonly passwordField: TextField = new TextField(this.page, 'signupPassword');
+  private readonly confirmPasswordField: TextField = new TextField(this.page, 'signupConfirmPassword');
+  private readonly signUpButton: Button = new Button(this.page, 'signUpButton');
 
   constructor(page: Page) {
     super('/signup', page);
   }
 
-  /**
-   * Заполняет поле First Name.
-   * @param value - значение для ввода.
-   */
-  public async fillFirstName(value: string) {
-    await this.firstName.fill(value);
+  /** Заполнить поле First Name */
+  async fillFirstName(value: string): Promise<this> {
+    await this.firstNameField.fill(value);
+    return this;
   }
 
-  /**
-   * Заполняет поле Last name.
-   * @param value - значение для ввода.
-   */
-  public async fillLastName(value: string) {
-    await this.lastName.fill(value);
+  /** Заполнить поле Last Name */
+  async fillLastName(value: string): Promise<this> {
+    await this.lastNameField.fill(value);
+    return this;
   }
 
-  /**
-   * Заполняет поле Username.
-   * @param value - значение для ввода.
-   */
-  public async fillUsername(value: string) {
-    await this.username.fill(value);
+  /** Заполнить поле Username */
+  async fillUsername(value: string): Promise<this> {
+    await this.usernameField.fill(value);
+    return this;
   }
 
-  /**
-   * Заполняет поле Password.
-   * @param value - значение для ввода.
-   */
-  public async fillPassword(value: string) {
-    await this.password.fill(value);
+  /** Заполнить поле Password */
+  async fillPassword(value: string): Promise<this> {
+    await this.passwordField.fill(value);
+    return this;
   }
 
-  /**
-   * Заполняет поле Confirm Password.
-   * @param value - значение для ввода.
-   */
-  public async fillConfirmPassword(value: string) {
-    await this.confirmPassword.fill(value);
+  /** Заполнить поле Confirm Password */
+  async fillConfirmPassword(value: string): Promise<this> {
+    await this.confirmPasswordField.fill(value);
+    return this;
   }
 
-  /**
-   * Кликает по кнопке SIGN UP.
-   */
-  public async clickSignUp() {
+  /** Нажать кнопку SIGN UP */
+  async clickSignUp(): Promise<this> {
     await this.signUpButton.click();
+    return this;
+  }
+
+  /** Проверить видимость кнопки SIGN UP */
+  async shouldSignUpButtonBeVisible(): Promise<this> {
+    await this.signUpButton.shouldBeVisible();
+    return this;
   }
 
   /**
-   * Заполняет форму регистрации, используя переданные значения.
-   * Пропускает поля, для которых значение не указано.
-   * @param params - объект с необязательными полями формы.
+   * Заполнить форму регистрации целиком (поля в визуальном порядке сверху вниз).
+   *
+   * @param firstName - Имя пользователя.
+   * @param lastName - Фамилия пользователя.
+   * @param username - Логин пользователя.
+   * @param password - Пароль.
+   * @param confirmPassword - Подтверждение пароля.
    */
-  public async fillForm(params: {
-    firstName?: string;
-    lastName?: string;
-    username?: string;
-    password?: string;
-    confirmPassword?: string;
-  }): Promise<void> {
-    if (params.firstName) {
-      await this.fillFirstName(params.firstName);
-    }
-    if (params.lastName) {
-      await this.fillLastName(params.lastName);
-    }
-    if (params.username) {
-      await this.fillUsername(params.username);
-    }
-    if (params.password) {
-      await this.fillPassword(params.password);
-    }
-    if (params.confirmPassword) {
-      await this.fillConfirmPassword(params.confirmPassword);
-    }
+  async fillSignUpForm(
+    firstName: string,
+    lastName: string,
+    username: string,
+    password: string,
+    confirmPassword: string,
+  ): Promise<this> {
+    await this.fillFirstName(firstName);
+    await this.fillLastName(lastName);
+    await this.fillUsername(username);
+    await this.fillPassword(password);
+    await this.fillConfirmPassword(confirmPassword);
+    return this;
   }
 }
 
