@@ -7,15 +7,15 @@ import Button from '../mui/material/Button';
  * Страница регистрации
  */
 class SignUpPage extends BasePage {
-  private firstName = new TextField(this.page, 'signupFirstNameInput');
+  private firstName = new TextField(this.page, 'signupFirstName');
 
-  private lastName = new TextField(this.page, 'signupLastNameInput');
+  private lastName = new TextField(this.page, 'signupLastName');
 
-  private username = new TextField(this.page, 'usernameInput');
+  private username = new TextField(this.page, 'signupUsername');
 
-  private password = new TextField(this.page, 'passwordInput');
+  private password = new TextField(this.page, 'signupPassword');
 
-  private confirmPassword = new TextField(this.page, 'confirmPasswordInput');
+  private confirmPassword = new TextField(this.page, 'signupConfirmPassword');
 
   private signUpButton = new Button(this.page, 'signUpButton');
 
