@@ -1,3 +1,7 @@
+import MainPage from './MainPage';
+import NewTransactionPage from './NewTransactionPage';
+import SignInPage from './SignInPage';
 import SignUpPage from './SignUpPage';
+import TransactionsPage from './TransactionsPage';
 
-export default { SignUpPage };
+export { MainPage, NewTransactionPage, SignInPage, SignUpPage, TransactionsPage };

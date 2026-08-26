@@ -40,15 +40,14 @@ class BaseComponentAI {
    * Ожидает появления элемента в DOM (состояние `'attached'`).
    */
   public async wait() {
-    const locator = this.locator();
-    await locator.waitFor();
+    await this.locator().waitFor({ state: 'attached' });
   }
 
   /**
    * Проверяет, что элемент видим (состояние `'visible'`).
    */
   public async shouldBeVisible() {
-    await this.locator().waitFor();
+    await this.locator().waitFor({ state: 'visible' });
   }
 
   /**
@@ -56,14 +55,14 @@ class BaseComponentAI {
    *
    * @param text - Текст для проверки.
    * @param options - Дополнительные настройки.
-   * @param options.should - Если `true`, проверяется, что элемент содержит текст;
-   *   если `false` (или не указано) – что элемент **не** содержит текст.
+   * @param options.should - Если `true` (или не указано), проверяется, что элемент содержит текст;
+   *   если `false` – что элемент **не** содержит текст.
    * @param options.exact - Если `true` и `should` равен `true`, используется точное совпадение текста (`toHaveText`);
    *   иначе – частичное совпадение (`toContainText`). Не учитывается, когда `should` ложен
    */
   public async shouldContainText(text: string, options?: ShouldContainTextOptions) {
-    if (options?.should) {
-      // Исправлено: передаём text в соответствующий метод
+    const should = options?.should ?? true;
+    if (should) {
       await expect(this.locator())[options.exact ? 'toHaveText' : 'toContainText'](text);
     } else {
       await expect(this.locator()).not.toContainText(text);
