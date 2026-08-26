@@ -1,8 +1,11 @@
 import BankAccountApiWrapper from '../api/BankAccountApiWrapper';
 import UsersApiWrapper from '../api/UsersApiWrapper';
+import { User } from '../api/types';
 import MainPage from '../ui/pages/MainPage';
+import NewTransactionPage from '../ui/pages/NewTransactionPage';
 import SignInPage from '../ui/pages/SignInPage';
 import SignUpPage from '../ui/pages/SignUpPage';
+import TransactionsPage from '../ui/pages/TransactionsPage';
 
 export type ApiWrappers = {
   api: {
@@ -13,8 +16,28 @@ export type ApiWrappers = {
 
 export type Pages = {
   pages: {
-    signUp: SignUpPage;
-    signIn: SignInPage;
     main: MainPage;
+    signIn: SignInPage;
+    signUp: SignUpPage;
+    transactions: TransactionsPage;
+    newTransaction: NewTransactionPage;
+  };
+};
+
+export type PreparedUser = {
+  preparedUser: {
+    /** Аутентифицированный пользователь с банковским счётом */
+    user: User;
+    /** Учётные данные для входа через UI */
+    credentials: { username: string; password: string };
+  };
+};
+
+export type TransactionRecipients = {
+  recipients: {
+    /** Первый получатель (для запроса транзакции) */
+    one: User;
+    /** Второй получатель (для перевода) */
+    two: User;
   };
 };

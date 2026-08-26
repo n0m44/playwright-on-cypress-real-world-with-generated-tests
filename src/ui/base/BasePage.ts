@@ -14,8 +14,8 @@ class BasePage {
   /**
    * Открыть страницу по ей пути, переданному в конструктор
    */
-  public open() {
-    this.page.goto(this.path);
+  public async open(): Promise<void> {
+    await this.page.goto(this.path);
   }
 }
 

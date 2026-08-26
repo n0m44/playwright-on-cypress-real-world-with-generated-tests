@@ -12,6 +12,16 @@ export type User = {
 
 export type RegisterUserParams = Pick<User, 'firstName' | 'lastName' | 'password' | 'username'>;
 
+export type RegistrationResponse = {
+  user: User;
+};
+
+export type LoginParams = Pick<User, 'username' | 'password'>;
+
+export type LoginResponse = {
+  user: User;
+};
+
 export type BankAccount = {
   id: string;
   uuid: string;
@@ -23,8 +33,17 @@ export type BankAccount = {
   createdAt: string;
 };
 
-export type CreateBankAccountResponse = {
-  data: {
-    createBankAccount: BankAccount;
-  };
+export type CreateBankAccountResponse = GraphQLResponse<{
+  createBankAccount: BankAccount;
+}>;
+
+export type GraphQLError = {
+  message: string;
+  locations?: { line: number; column: number }[];
+  path?: string[];
+};
+
+export type GraphQLResponse<TData> = {
+  data: TData | null;
+  errors?: GraphQLError[];
 };

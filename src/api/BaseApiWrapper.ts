@@ -2,7 +2,7 @@ import { APIRequestContext } from '@playwright/test';
 
 /**
  * Базовый класс-обёртка для работы с API.
- * Предоставляет общий доступ к объекту Page из Playwright,
+ * Предоставляет общий доступ к объекту APIRequestContext из Playwright,
  * который используется для выполнения HTTP-запросов.
  */
 class BaseApiWrapper {
