@@ -33,6 +33,8 @@ export type BankAccount = {
   createdAt: string;
 };
 
+export type CreateBankAccountParams = Pick<BankAccount, 'bankName' | 'accountNumber' | 'routingNumber'>;
+
 export type CreateBankAccountResponse = GraphQLResponse<{
   createBankAccount: BankAccount;
 }>;

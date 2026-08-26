@@ -3,5 +3,7 @@ import NewTransactionPage from './NewTransactionPage';
 import SignInPage from './SignInPage';
 import SignUpPage from './SignUpPage';
 import TransactionsPage from './TransactionsPage';
+import BankAccountsPage from './BankAccountsPage';
+import NewBankAccountPage from './NewBankAccountPage';
 
-export { MainPage, NewTransactionPage, SignInPage, SignUpPage, TransactionsPage };
+export { MainPage, NewTransactionPage, SignInPage, SignUpPage, TransactionsPage, BankAccountsPage, NewBankAccountPage };

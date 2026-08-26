@@ -24,6 +24,15 @@ class TransactionsPage extends BasePage {
     await this.newTransaction.click();
   }
 
+  /**
+   * Проверяет видимость кнопки создания новой транзакции.
+   * Кнопка присутствует в шапке только авторизованному пользователю,
+   * поэтому проверка подтверждает завершение входа и переход на главную.
+   */
+  public async shouldNewTransactionButtonBeVisible() {
+    await this.newTransaction.shouldBeVisible();
+  }
+
   /** Кликнуть по вкладке Mine (мои транзакции) */
   public async clickMineTab() {
     await this.mineTab.click();
