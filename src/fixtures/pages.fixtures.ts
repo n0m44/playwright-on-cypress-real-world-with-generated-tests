@@ -4,6 +4,8 @@ import SignInPage from '../ui/pages/SignInPage';
 import MainPage from '../ui/pages/MainPage';
 import TransactionsPage from '../ui/pages/TransactionsPage';
 import NewTransactionPage from '../ui/pages/NewTransactionPage';
+import BankAccountsPage from '../ui/pages/BankAccountsPage';
+import NewBankAccountPage from '../ui/pages/NewBankAccountPage';
 import { Pages } from './types';
 
 export const pagesTest = base.extend<Pages>({
@@ -14,6 +16,8 @@ export const pagesTest = base.extend<Pages>({
       signUp: new SignUpPage(page),
       transactions: new TransactionsPage(page),
       newTransaction: new NewTransactionPage(page),
+      bankAccounts: new BankAccountsPage(page),
+      newBankAccount: new NewBankAccountPage(page),
     });
   },
 });

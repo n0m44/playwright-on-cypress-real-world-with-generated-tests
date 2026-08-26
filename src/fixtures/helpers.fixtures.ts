@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
 import { faker } from '@faker-js/faker';
-import { RegisterUserParams } from '../api/types';
-import { ApiWrappers, PreparedUser, TransactionRecipients } from './types';
+import { CreateBankAccountParams, RegisterUserParams } from '../api/types';
+import { ApiWrappers, PreparedUser, SecondBankAccountParams, TransactionRecipients } from './types';
 
 /**
  * Генерирует username с заданным префиксом: timestamp в base36 + случайный суффикс.
@@ -37,13 +37,23 @@ function generateRegistrationParams(usernamePrefix = 'u'): RegisterUserParams {
  * @param bankName - название банка.
  * @returns Случайные параметры для CreateBankAccount.
  */
-function generateBankAccountParams(bankName: string): { accountNumber: string; routingNumber: string; bankName: string } {
+function generateBankAccountParams(bankName: string): CreateBankAccountParams {
   return {
     accountNumber: faker.string.numeric(9),
     routingNumber: faker.string.numeric(9),
     bankName,
   };
 }
+
+/**
+ * Фикстура данных второго банковского счёта: уникальное название банка
+ * и случайные номера для заполнения формы создания счёта через UI.
+ */
+export const secondBankAccountTest = base.extend<SecondBankAccountParams>({
+  secondBankAccountParams: async ({}, use) => {
+    await use(generateBankAccountParams(`Second ${faker.company.name()} Bank`));
+  },
+});
 
 /**
  * Расширенная фикстура подготовленных данных: аутентифицированный пользователь

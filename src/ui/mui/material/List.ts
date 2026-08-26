@@ -66,6 +66,21 @@ class List {
   public async shouldAnyItemContainText(text: string): Promise<void> {
     await expect(this.items().filter({ hasText: text }).first()).toBeVisible();
   }
+
+  /**
+   * Кликает по вложенному элементу с указанным data-ai кодом внутри первого
+   * элемента списка, содержащего переданный текст (с авто-ожиданием).
+   *
+   * @param text - Текст для однозначной идентификации элемента списка.
+   * @param nestedDataCodeAI - Значение атрибута data-ai вложенного элемента.
+   */
+  public async clickNestedInItemContaining(text: string, nestedDataCodeAI: string): Promise<void> {
+    await this.items()
+      .filter({ hasText: text })
+      .first()
+      .locator(`[data-ai="${nestedDataCodeAI}"]`)
+      .click();
+  }
 }
 
 export default List;
