@@ -5,5 +5,15 @@ import SignUpPage from './SignUpPage';
 import TransactionsPage from './TransactionsPage';
 import BankAccountsPage from './BankAccountsPage';
 import NewBankAccountPage from './NewBankAccountPage';
+import UserSettingsPage from './UserSettingsPage';
 
-export { MainPage, NewTransactionPage, SignInPage, SignUpPage, TransactionsPage, BankAccountsPage, NewBankAccountPage };
+export {
+  MainPage,
+  NewTransactionPage,
+  SignInPage,
+  SignUpPage,
+  TransactionsPage,
+  BankAccountsPage,
+  NewBankAccountPage,
+  UserSettingsPage,
+};

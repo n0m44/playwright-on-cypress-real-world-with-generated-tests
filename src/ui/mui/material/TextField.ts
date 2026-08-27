@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { BaseComponentAI } from '../../base';
 
 /**
@@ -12,6 +13,15 @@ class TextField extends BaseComponentAI {
    */
   public override async fill(text: string) {
     await this.locator().locator('input').fill(text);
+  }
+
+  /**
+   * Проверяет, что вложенный элемент `<input>` содержит переданное значение (с авто-ожиданием).
+   *
+   * @param value - Ожидаемое значение поля ввода.
+   */
+  public async shouldHaveValue(value: string) {
+    await expect(this.locator().locator('input')).toHaveValue(value);
   }
 }
 
