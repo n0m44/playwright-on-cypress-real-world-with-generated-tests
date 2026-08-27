@@ -68,6 +68,20 @@ class BaseComponentAI {
       await expect(this.locator()).not.toContainText(text);
     }
   }
+
+  /**
+   * Проверяет, что элемент заблокирован (атрибут disabled / aria-disabled).
+   */
+  public async shouldBeDisabled() {
+    await expect(this.locator()).toBeDisabled();
+  }
+
+  /**
+   * Проверяет, что элемент доступен для взаимодействия (не disabled).
+   */
+  public async shouldBeEnabled() {
+    await expect(this.locator()).toBeEnabled();
+  }
 }
 
 export default BaseComponentAI;

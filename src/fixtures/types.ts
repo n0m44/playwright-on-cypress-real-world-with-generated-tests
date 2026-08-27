@@ -8,6 +8,7 @@ import SignUpPage from '../ui/pages/SignUpPage';
 import TransactionsPage from '../ui/pages/TransactionsPage';
 import BankAccountsPage from '../ui/pages/BankAccountsPage';
 import NewBankAccountPage from '../ui/pages/NewBankAccountPage';
+import UserSettingsPage from '../ui/pages/UserSettingsPage';
 
 export type ApiWrappers = {
   api: {
@@ -25,6 +26,7 @@ export type Pages = {
     newTransaction: NewTransactionPage;
     bankAccounts: BankAccountsPage;
     newBankAccount: NewBankAccountPage;
+    userSettings: UserSettingsPage;
   };
 };
 
@@ -48,4 +50,13 @@ export type TransactionRecipients = {
 
 export type SecondBankAccountParams = {
   secondBankAccountParams: CreateBankAccountParams;
+};
+
+export type UserSettingsParams = {
+  userSettingsParams: {
+    /** Невалидные значения полей для проверок валидации формы */
+    invalid: { email: string; phone: string };
+    /** Валидные значения полей для сохранения профиля */
+    valid: { firstName: string; lastName: string; email: string; phone: string };
+  };
 };
