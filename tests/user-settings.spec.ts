@@ -1,48 +1,92 @@
 import { test } from '../src/fixtures';
 
-test.describe('Настройки пользователя (My Account)', () => {
-  test('валидация email и phone, сохранение валидных данных с применением изменений после перезагрузки', async ({
+test.describe('Настройки профиля пользователя: регистрация, вход, валидация и сохранение', () => {
+  test('пользователь регистрируется, входит, создаёт банковский счёт в онбординге и обновляет настройки профиля с проверкой валидации', async ({
     pages,
-    preparedUser,
+    registrationCredentials,
     userSettingsParams,
   }) => {
-    const { signIn: signInPage, userSettings: userSettingsPage } = pages;
-    const { invalid, valid } = userSettingsParams;
+    const {
+      transactions: transactionsPage,
+      signIn: signInPage,
+      signUp: signUpPage,
+      onboarding: onboardingPage,
+      bankAccounts: bankAccountsPage,
+      userSettings: userSettingsPage,
+    } = pages;
 
-    await signInPage.open();
-    await signInPage.fillForm(preparedUser.credentials);
+    await signUpPage.open();
+    await signUpPage.fillForm({
+      firstName: userSettingsParams.signUp.firstName,
+      lastName: userSettingsParams.signUp.lastName,
+      username: registrationCredentials.username,
+      password: registrationCredentials.password,
+      confirmPassword: registrationCredentials.password,
+    });
+    await signUpPage.clickSignUp();
+    await signInPage.shouldBeOpened();
+
+    await signInPage.fillForm(registrationCredentials);
     await signInPage.clickSignIn();
-    await pages.transactions.shouldNewTransactionButtonBeVisible();
+    await transactionsPage.shouldNewTransactionButtonBeVisible();
+    await transactionsPage.shouldSidenavUserSettingsBeVisible();
 
-    await userSettingsPage.open();
+    await onboardingPage.completeOnboarding(userSettingsParams.bankAccount);
+    await transactionsPage.clickSidenavBankAccounts();
+    await bankAccountsPage.shouldAnyBankAccountContainText(userSettingsParams.bankAccount.bankName);
+
+    await transactionsPage.open();
+    await transactionsPage.skipOnboardingIfPresent();
+    await transactionsPage.clickSidenavUserSettings();
+
     await userSettingsPage.shouldSaveButtonBeVisible();
-
-    await userSettingsPage.fillEmail(invalid.email);
+    await userSettingsPage.fillEmail(userSettingsParams.invalid.email);
     await userSettingsPage.shouldEmailHaveInvalidEmailError();
     await userSettingsPage.shouldSaveButtonBeDisabled();
-    await userSettingsPage.shouldPhoneNotHaveInvalidPhoneError();
 
-    await userSettingsPage.fillEmail(valid.email);
-    await userSettingsPage.shouldEmailNotHaveInvalidEmailError();
-    await userSettingsPage.fillPhone(invalid.phone);
+    await userSettingsPage.fillPhone(userSettingsParams.invalid.phone);
     await userSettingsPage.shouldPhoneHaveInvalidPhoneError();
     await userSettingsPage.shouldSaveButtonBeDisabled();
 
-    await userSettingsPage.fillForm(valid);
+    await userSettingsPage.fillEmail(userSettingsParams.valid.email);
     await userSettingsPage.shouldEmailNotHaveInvalidEmailError();
+    await userSettingsPage.fillPhone(userSettingsParams.valid.phone);
     await userSettingsPage.shouldPhoneNotHaveInvalidPhoneError();
     await userSettingsPage.shouldSaveButtonBeEnabled();
-    await userSettingsPage.clickSave();
 
-    await userSettingsPage.shouldFirstNameHaveValue(valid.firstName);
-    await userSettingsPage.shouldLastNameHaveValue(valid.lastName);
-    await userSettingsPage.shouldEmailHaveValue(valid.email);
-    await userSettingsPage.shouldPhoneHaveValue(valid.phone);
+    await userSettingsPage.fillEmailThenClear();
+    await userSettingsPage.shouldEmailHaveRequiredEmailError();
+    await userSettingsPage.shouldSaveButtonBeDisabled();
 
+    await userSettingsPage.fillPhoneThenClear();
+    await userSettingsPage.shouldPhoneHaveRequiredPhoneError();
+    await userSettingsPage.shouldSaveButtonBeDisabled();
+
+    await userSettingsPage.fillForm(userSettingsParams.valid);
+    await userSettingsPage.shouldEmailNotHaveAnyError();
+    await userSettingsPage.shouldPhoneNotHaveAnyError();
+    await userSettingsPage.shouldSaveButtonBeEnabled();
+    await userSettingsPage.saveSettings();
+
+    await userSettingsPage.shouldFirstNameHaveValue(userSettingsParams.valid.firstName);
+    await userSettingsPage.shouldLastNameHaveValue(userSettingsParams.valid.lastName);
+    await userSettingsPage.shouldEmailHaveValue(userSettingsParams.valid.email);
+    await userSettingsPage.shouldPhoneHaveValue(userSettingsParams.valid.phone);
+    await transactionsPage.shouldSidenavUserSettingsBeVisible();
+
+    await transactionsPage.open();
+    await transactionsPage.skipOnboardingIfPresent();
+    await transactionsPage.shouldUserFullNameContainText(userSettingsParams.valid.firstName);
+    await transactionsPage.shouldSidenavUsernameHaveUsername(registrationCredentials.username);
+
+    await transactionsPage.clickSidenavUserSettings();
     await userSettingsPage.reload();
-    await userSettingsPage.shouldFirstNameHaveValue(valid.firstName);
-    await userSettingsPage.shouldLastNameHaveValue(valid.lastName);
-    await userSettingsPage.shouldEmailHaveValue(valid.email);
-    await userSettingsPage.shouldPhoneHaveValue(valid.phone);
+    await userSettingsPage.shouldFirstNameHaveValue(userSettingsParams.valid.firstName);
+    await userSettingsPage.shouldLastNameHaveValue(userSettingsParams.valid.lastName);
+    await userSettingsPage.shouldEmailHaveValue(userSettingsParams.valid.email);
+    await userSettingsPage.shouldPhoneHaveValue(userSettingsParams.valid.phone);
+    await userSettingsPage.shouldEmailNotHaveAnyError();
+    await userSettingsPage.shouldPhoneNotHaveAnyError();
+    await userSettingsPage.shouldSaveButtonBeEnabled();
   });
 });

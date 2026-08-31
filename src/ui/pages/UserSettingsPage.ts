@@ -15,6 +15,18 @@ class UserSettingsPage extends BasePage {
   /** Текст ошибки валидации телефона (константа страницы) */
   private readonly invalidPhoneError = 'Phone number is not valid';
 
+  /** Текст required-ошибки email (константа страницы) */
+  private readonly requiredEmailError = 'Enter an email address';
+
+  /** Текст required-ошибки телефона (константа страницы) */
+  private readonly requiredPhoneError = 'Enter a phone number';
+
+  /** Валидный email для воспроизведения required-ошибки по схеме заполнить-затем-очистить */
+  private readonly requiredEmailSeed = 'valid.user@example.com';
+
+  /** Валидный телефон для воспроизведения required-ошибки по схеме заполнить-затем-очистить */
+  private readonly requiredPhoneSeed = '5551234567';
+
   /** Поле ввода имени пользователя */
   private readonly firstName: TextField;
 
@@ -180,6 +192,68 @@ class UserSettingsPage extends BasePage {
     if (params.phone) {
       await this.fillPhone(params.phone);
     }
+  }
+
+  /**
+   * Заполняет поле Email валидным значением и очищает его — единственная
+   * схема, после которой приложение показывает required-текст под полем.
+   */
+  public async fillEmailThenClear() {
+    await this.email.fill(this.requiredEmailSeed);
+    await this.email.fill('');
+  }
+
+  /**
+   * Заполняет поле Phone валидным значением и очищает его — единственная
+   * схема, после которой приложение показывает required-текст под полем.
+   */
+  public async fillPhoneThenClear() {
+    await this.phone.fill(this.requiredPhoneSeed);
+    await this.phone.fill('');
+  }
+
+  /**
+   * Проверяет, что поле Email показывает required-ошибку
+   * (вызывается после fillEmailThenClear).
+   */
+  public async shouldEmailHaveRequiredEmailError() {
+    await this.email.shouldContainHelperText(this.requiredEmailError);
+  }
+
+  /**
+   * Проверяет, что поле Phone показывает required-ошибку
+   * (вызывается после fillPhoneThenClear).
+   */
+  public async shouldPhoneHaveRequiredPhoneError() {
+    await this.phone.shouldContainHelperText(this.requiredPhoneError);
+  }
+
+  /**
+   * Проверяет, что поле Email не показывает текстов ошибок валидации и required.
+   */
+  public async shouldEmailNotHaveAnyError() {
+    await this.email.shouldNotContainHelperText(this.invalidEmailError);
+    await this.email.shouldNotContainHelperText(this.requiredEmailError);
+  }
+
+  /**
+   * Проверяет, что поле Phone не показывает текстов ошибок валидации и required.
+   */
+  public async shouldPhoneNotHaveAnyError() {
+    await this.phone.shouldNotContainHelperText(this.invalidPhoneError);
+    await this.phone.shouldNotContainHelperText(this.requiredPhoneError);
+  }
+
+  /**
+   * Сохраняет настройки профиля и ждёт успешного PATCH-запроса обновления
+   * пользователя (единственный доступный признак успеха — снекбара в приложении нет).
+   */
+  public async saveSettings() {
+    const responsePromise = this.page.waitForResponse(
+      (response) => response.request().method() === 'PATCH' && response.url().includes('/users/') && response.status() === 204,
+    );
+    await this.saveButton.click();
+    await responsePromise;
   }
 
   /**
