@@ -1,8 +1,9 @@
 import BankAccountApiWrapper from '../api/BankAccountApiWrapper';
 import UsersApiWrapper from '../api/UsersApiWrapper';
-import { CreateBankAccountParams, User } from '../api/types';
+import { CreateBankAccountParams, LoginParams, User } from '../api/types';
 import MainPage from '../ui/pages/MainPage';
 import NewTransactionPage from '../ui/pages/NewTransactionPage';
+import OnboardingPage from '../ui/pages/OnboardingPage';
 import SignInPage from '../ui/pages/SignInPage';
 import SignUpPage from '../ui/pages/SignUpPage';
 import TransactionsPage from '../ui/pages/TransactionsPage';
@@ -24,6 +25,7 @@ export type Pages = {
     signUp: SignUpPage;
     transactions: TransactionsPage;
     newTransaction: NewTransactionPage;
+    onboarding: OnboardingPage;
     bankAccounts: BankAccountsPage;
     newBankAccount: NewBankAccountPage;
     userSettings: UserSettingsPage;
@@ -37,6 +39,10 @@ export type PreparedUser = {
     /** Учётные данные для входа через UI */
     credentials: { username: string; password: string };
   };
+};
+
+export type RegistrationCredentials = {
+  registrationCredentials: LoginParams;
 };
 
 export type TransactionRecipients = {
@@ -58,5 +64,9 @@ export type UserSettingsParams = {
     invalid: { email: string; phone: string };
     /** Валидные значения полей для сохранения профиля */
     valid: { firstName: string; lastName: string; email: string; phone: string };
+    /** Имя и фамилия для регистрации пользователя через UI (начальные значения профиля) */
+    signUp: { firstName: string; lastName: string };
+    /** Параметры банковского счёта, создаваемого в онбординге первого входа */
+    bankAccount: CreateBankAccountParams;
   };
 };

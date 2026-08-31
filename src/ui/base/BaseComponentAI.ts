@@ -51,6 +51,13 @@ class BaseComponentAI {
   }
 
   /**
+   * Проверяет, что элемент скрыт или отсутствует в DOM (состояние `'hidden'`).
+   */
+  public async shouldBeHidden() {
+    await this.locator().waitFor({ state: 'hidden' });
+  }
+
+  /**
    * Проверяет, содержит ли элемент указанный текст или не содержит его.
    *
    * @param text - Текст для проверки.
@@ -63,7 +70,7 @@ class BaseComponentAI {
   public async shouldContainText(text: string, options?: ShouldContainTextOptions) {
     const should = options?.should ?? true;
     if (should) {
-      await expect(this.locator())[options.exact ? 'toHaveText' : 'toContainText'](text);
+      await expect(this.locator())[options?.exact ? 'toHaveText' : 'toContainText'](text);
     } else {
       await expect(this.locator()).not.toContainText(text);
     }

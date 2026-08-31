@@ -1,7 +1,14 @@
 import { test as base } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { CreateBankAccountParams, RegisterUserParams } from '../api/types';
-import { ApiWrappers, PreparedUser, SecondBankAccountParams, TransactionRecipients, UserSettingsParams } from './types';
+import {
+  ApiWrappers,
+  PreparedUser,
+  RegistrationCredentials,
+  SecondBankAccountParams,
+  TransactionRecipients,
+  UserSettingsParams,
+} from './types';
 
 /**
  * Генерирует username с заданным префиксом: timestamp в base36 + случайный суффикс.
@@ -56,8 +63,9 @@ export const secondBankAccountTest = base.extend<SecondBankAccountParams>({
 });
 
 /**
- * Фикстура данных формы настроек пользователя: исходные значения полей
- * для проверки валидации email/phone и валидные данные для сохранения профиля.
+ * Фикстура данных формы настроек пользователя: начальные значения полей
+ * (регистрация), невалидные значения для проверок валидации email/phone
+ * и валидные данные для сохранения профиля.
  */
 export const userSettingsTest = base.extend<UserSettingsParams>({
   userSettingsParams: async ({}, use) => {
@@ -67,12 +75,29 @@ export const userSettingsTest = base.extend<UserSettingsParams>({
         phone: '12345',
       },
       valid: {
+        firstName: 'Valid',
+        lastName: 'User',
+        email: `valid+${Date.now()}@example.com`,
+        phone: '5551234567',
+      },
+      signUp: {
         firstName: faker.person.firstName(),
         lastName: faker.person.lastName(),
-        email: `updated.settings+${Date.now().toString(36)}@example.com`,
-        phone: faker.string.numeric(10),
       },
+      bankAccount: generateBankAccountParams('Test Bank'),
     });
+  },
+});
+
+/**
+ * Фикстура сгенерированных учётных данных для регистрации нового пользователя
+ * через UI (username уникален, пароль не короче 8 символов).
+ */
+export const registrationCredentialsTest = base.extend<RegistrationCredentials>({
+  registrationCredentials: async ({}, use) => {
+    const params = generateRegistrationParams();
+
+    await use({ username: params.username, password: params.password });
   },
 });
 
