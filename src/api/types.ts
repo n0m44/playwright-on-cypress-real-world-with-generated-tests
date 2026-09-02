@@ -49,3 +49,18 @@ export type GraphQLResponse<TData> = {
   data: TData | null;
   errors?: GraphQLError[];
 };
+
+/**
+ * Перехваченный сетевой журнал: REST PATCH-запрос и код его ответа.
+ * Наполняется фикстурой-слушателем событий страницы до начала сценария.
+ */
+export type ProfilePatchRequest = {
+  /** HTTP-метод запроса */
+  method: string;
+  /** Полный URL запроса */
+  url: string;
+  /** Код HTTP-ответа */
+  status: number;
+  /** Полезное тело запроса */
+  body: Record<string, unknown>;
+};

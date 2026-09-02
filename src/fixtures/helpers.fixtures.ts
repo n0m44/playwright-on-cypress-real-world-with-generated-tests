@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { CreateBankAccountParams, RegisterUserParams } from '../api/types';
-import { ApiWrappers, PreparedUser, SecondBankAccountParams, TransactionRecipients, UserSettingsParams } from './types';
+import { ApiWrappers, PreparedUser, SecondBankAccountParams, TransactionRecipients, UserSettingsParams, ValidationCase } from './types';
 
 /**
  * Генерирует username с заданным префиксом: timestamp в base36 + случайный суффикс.
@@ -62,16 +62,36 @@ export const secondBankAccountTest = base.extend<SecondBankAccountParams>({
 export const userSettingsTest = base.extend<UserSettingsParams>({
   userSettingsParams: async ({}, use) => {
     await use({
-      invalid: {
-        email: 'brokenemail.ru',
-        phone: '12345',
-      },
       valid: {
         firstName: faker.person.firstName(),
         lastName: faker.person.lastName(),
         email: `updated.settings+${Date.now().toString(36)}@example.com`,
         phone: faker.string.numeric(10),
       },
+      emailValidationCases: [
+        { value: 'user123@example.com', isValid: true },
+        { value: 'first.last+tag@sub.domain.co.uk', isValid: true },
+        { value: 'a'.repeat(64) + '@example.com', isValid: true },
+        { value: 'brokenemail.ru', isValid: false },
+        { value: 'user@', isValid: false },
+        { value: '@example.com', isValid: false },
+        { value: 'user name@example.com', isValid: false },
+        { value: 'user@@example.com', isValid: false },
+        { value: 'user@example', isValid: false },
+        { value: 'user@example.c', isValid: true },
+        { value: 'a'.repeat(254 - '@example.com'.length) + '@example.com', isValid: true },
+        { value: 'a'.repeat(255 - '@example.com'.length) + '@example.com', isValid: true },
+      ],
+      phoneValidationCases: [
+        { value: '1234567890', isValid: true },
+        { value: '+1 (555) 123-4567', isValid: false },
+        { value: '+15551234567', isValid: false },
+        { value: 'abcdefghij', isValid: false },
+        { value: '123456789', isValid: true },
+        { value: '123456789012', isValid: true },
+        { value: '!@#$%', isValid: false },
+        { value: '123-abc-4567', isValid: false },
+      ],
     });
   },
 });

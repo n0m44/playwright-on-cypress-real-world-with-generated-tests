@@ -1,6 +1,6 @@
 import BankAccountApiWrapper from '../api/BankAccountApiWrapper';
 import UsersApiWrapper from '../api/UsersApiWrapper';
-import { CreateBankAccountParams, User } from '../api/types';
+import { CreateBankAccountParams, ProfilePatchRequest, User } from '../api/types';
 import MainPage from '../ui/pages/MainPage';
 import NewTransactionPage from '../ui/pages/NewTransactionPage';
 import SignInPage from '../ui/pages/SignInPage';
@@ -52,11 +52,29 @@ export type SecondBankAccountParams = {
   secondBankAccountParams: CreateBankAccountParams;
 };
 
+/**
+ * Значение поля формы и ожидаемый результат валидации
+ * (класс эквивалентности / граничное значение).
+ */
+export type ValidationCase = {
+  /** Введённое значение поля */
+  value: string;
+  /** true — ошибка не должна появиться (значение валидно); false — должна */
+  isValid: boolean;
+};
+
+export type ProfilePatchLog = {
+  /** Сетевой журнал PATCH-запросов, собираемый слушателем страницы за время сценария */
+  profilePatchRequests: ProfilePatchRequest[];
+};
+
 export type UserSettingsParams = {
   userSettingsParams: {
-    /** Невалидные значения полей для проверок валидации формы */
-    invalid: { email: string; phone: string };
     /** Валидные значения полей для сохранения профиля */
     valid: { firstName: string; lastName: string; email: string; phone: string };
+    /** Классы эквивалентности и граничные значения для валидации email */
+    emailValidationCases: ValidationCase[];
+    /** Классы эквивалентности и граничные значения для валидации телефона */
+    phoneValidationCases: ValidationCase[];
   };
 };
